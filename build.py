@@ -22,6 +22,7 @@ SORTIE = RACINE / "cours.html"
 DOCS = [
     ("maquette-s3.md",                      "Maquette S3",      "UE, codes et dates réelles", "maquette"),
     ("plan-de-travail-s3.md",               "Plan de travail",  "S3 — l'ordre d'attaque", "plan"),
+    ("partiels-blancs-s3.md",               "Partiels blancs", "Révision accélérée — 29 nov → 19 déc", "partiels"),
     ("couts-devoir-blanc-cc.md",            "Devoir blanc — coûts", "CC du lundi 16 novembre", "blanccc"),
     ("micro-devoir-blanc-td5.md",           "Devoir blanc — micro", "TD 5 — mardi 3 novembre", "blanc"),
     ("monnaie-financement-carte.md",        "Monnaie et financement", "Chossat Noblot — 6 ECTS, 100 % terminal", "monnaie"),
