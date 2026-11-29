@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1626">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="L2">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Entraînement — L2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fond:#0E1626; --fond-2:#16223A; --fond-3:#1F2E4D; --ligne:#28395C;
+  --texte:#E9E9E6; --texte-doux:#94A0B6;
+  --accent:#C08A4E; --accent-vif:#E0AB6D;
+  --bon:#5FB98A; --faux:#E06B6B;
+  --courbe:cubic-bezier(.22,.61,.36,1);
+  --sans:ui-sans-serif,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--fond);color:var(--texte);font-family:"Newsreader",Georgia,serif;
+  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+.centre{max-width:640px;margin:0 auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.retour{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;color:var(--texte-doux);text-decoration:none}
+.retour:hover{background:var(--fond-3);color:var(--texte)}
+.retour svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header h1{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+header p{font-family:var(--sans);font-size:12.5px;color:var(--texte-doux);margin-top:2px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.modes button{font-family:var(--sans);font-size:13px;padding:9px 4px;border-radius:10px;background:var(--fond-2);border:1px solid var(--ligne);color:var(--texte-doux);transition:background .18s,border-color .18s,color .18s}
+.modes button[aria-pressed=true]{background:var(--fond-3);border-color:var(--accent);color:var(--texte)}
+.filtre{display:flex;gap:8px;align-items:center;margin-bottom:14px;font-family:var(--sans);font-size:13px;color:var(--texte-doux)}
+.filtre select{flex:1;font:inherit;color:var(--texte);background:var(--fond-2);border:1px solid var(--ligne);border-radius:9px;padding:8px 10px}
+.barre{height:4px;background:var(--fond-2);border-radius:4px;overflow:hidden;margin-bottom:12px}
+.barre i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s var(--courbe)}
+.info{font-family:var(--sans);font-size:12.5px;color:var(--texte-doux);display:flex;justify-content:space-between;margin-bottom:10px}
+
+/* Flashcards */
+.scene{perspective:1200px;margin-bottom:14px}
+.carte{position:relative;min-height:290px;transform-style:preserve-3d;transition:transform .45s var(--courbe);cursor:pointer}
+.carte.retournee{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--fond-2);border:1px solid var(--ligne);border-radius:16px;padding:22px 22px 18px;display:flex;flex-direction:column}
+.face.dos{transform:rotateY(180deg);background:var(--fond-3);border-color:var(--accent)}
+.theme{font-family:var(--sans);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-vif);margin-bottom:12px}
+.q{font-size:22px;font-weight:600;line-height:1.3;letter-spacing:-.01em;flex:1;display:flex;align-items:center}
+.r{font-size:17.5px;line-height:1.5;flex:1;overflow:auto}
+.indice{font-family:var(--sans);font-size:12px;color:var(--texte-doux);text-align:center;margin-top:10px}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choix button{font-family:var(--sans);font-size:14.5px;padding:14px;border-radius:12px;border:1px solid var(--ligne);background:var(--fond-2)}
+.choix .non{color:var(--faux)} .choix .oui{color:var(--bon)}
+.choix button:disabled{opacity:.35}
+
+/* QCM */
+.question{background:var(--fond-2);border:1px solid var(--ligne);border-radius:16px;padding:20px;margin-bottom:12px}
+.question h2{font-size:19px;font-weight:600;line-height:1.35;margin-bottom:14px}
+.multi{font-family:var(--sans);font-size:12px;color:var(--texte-doux);margin:-8px 0 12px}
+.prop{display:block;width:100%;text-align:left;font-family:var(--sans);font-size:15px;line-height:1.4;
+  padding:12px 14px;margin-bottom:8px;border-radius:11px;border:1px solid var(--ligne);background:var(--fond);transition:border-color .15s,background .15s}
+.prop[aria-pressed=true]{border-color:var(--accent);background:var(--fond-3)}
+.prop.juste{border-color:var(--bon);background:rgba(95,185,138,.12)}
+.prop.erreur{border-color:var(--faux);background:rgba(224,107,107,.12)}
+.expl{font-size:15.5px;line-height:1.5;padding:12px 14px;border-left:3px solid var(--accent);background:var(--fond-3);border-radius:0 10px 10px 0;margin-top:6px}
+.action{width:100%;font-family:var(--sans);font-size:15px;font-weight:600;padding:14px;border-radius:12px;background:var(--accent);color:#1a1206}
+.action:disabled{opacity:.4}
+.secondaire{background:var(--fond-2);color:var(--texte);border:1px solid var(--ligne);font-weight:500;margin-top:8px}
+
+/* Cours */
+.groupe{margin-bottom:22px}
+.groupe h3{font-family:var(--sans);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-vif);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--ligne)}
+.fiche{padding:10px 0;border-bottom:1px solid rgba(40,57,92,.5)}
+.fiche b{display:block;font-size:16px;font-weight:600;margin-bottom:3px}
+.fiche span{font-size:15.5px;color:#cfd3dc}
+
+/* Bilan */
+.bilan{text-align:center;padding:28px 10px}
+.bilan .note{font-size:56px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.bilan p{color:var(--texte-doux);margin:10px 0 20px;font-family:var(--sans);font-size:14px}
+.vide{text-align:center;color:var(--texte-doux);padding:30px 10px;font-family:var(--sans);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="centre">
+  <header>
+    <a class="retour" href="index.html" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div><h1 id="titre">Entraînement</h1><p id="sous"></p></div>
+  </header>
+
+  <div class="modes" role="group" aria-label="Mode">
+    <button data-mode="cartes" aria-pressed="true">Flashcards</button>
+    <button data-mode="qcm" aria-pressed="false">QCM</button>
+    <button data-mode="blanc" aria-pressed="false">Blanc</button>
+    <button data-mode="cours" aria-pressed="false">Fiches</button>
+  </div>
+
+  <div class="filtre"><label for="theme">Thème</label><select id="theme"></select></div>
+
+  <main id="zone"></main>
+</div>
+
+<script>
+/* ─── Chargement du paquet : entrainement.html?p=teds → data/entrainement/teds.js ─── */
+const nomPaquet = (new URLSearchParams(location.search).get('p') || 'teds').replace(/[^a-z0-9-]/gi,'');
+const s = document.createElement('script');
+s.src = 'data/entrainement/' + nomPaquet + '.js';
+s.onload = demarrer;
+s.onerror = () => { document.getElementById('zone').innerHTML = '<div class="vide">Paquet introuvable : ' + nomPaquet + '</div>'; };
+document.head.appendChild(s);
+
+const $ = q => document.querySelector(q);
+const melange = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const vibre = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+const echap = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* mémoire légère par appareil — échecs à revoir */
+const CLE = 'entrainement:' + nomPaquet;
+let memo = { ratesCartes: {}, ratesQcm: {} };
+try { memo = Object.assign(memo, JSON.parse(localStorage.getItem(CLE) || '{}')); } catch (e) {}
+const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(memo)); } catch (e) {} };
+
+let P, mode = 'cartes', theme = 'tout';
+
+function demarrer() {
+  P = window.PAQUET;
+  document.title = 'Entraînement ' + P.titre + ' — L2';
+  $('#titre').textContent = P.titre;
+  $('#sous').textContent = P.epreuve;
+  const sel = $('#theme');
+  sel.innerHTML = '<option value="tout">Tous les thèmes</option><option value="rates">À revoir (mes erreurs)</option>' +
+    Object.entries(P.themes).map(([k, v]) => `<option value="${k}">${echap(v)}</option>`).join('');
+  sel.onchange = () => { theme = sel.value; lancer(); };
+  document.querySelectorAll('.modes button').forEach(b => b.onclick = () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll('.modes button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('.filtre').style.display = mode === 'blanc' ? 'none' : 'flex';
+    vibre(8); lancer();
+  });
+  lancer();
+}
+
+function lancer() {
+  ({ cartes: modeCartes, qcm: () => modeQcm(false), blanc: () => modeQcm(true), cours: modeCours })[mode]();
+}
+
+/* ─── FLASHCARDS — file de type Leitner dans la session ─── */
+function modeCartes() {
+  let pile = P.cartes.map((c, i) => ({ i, t: c[0], q: c[1], r: c[2] }));
+  if (theme === 'rates') pile = pile.filter(c => memo.ratesCartes[c.i]);
+  else if (theme !== 'tout') pile = pile.filter(c => c.t === theme);
+  if (!pile.length) { $('#zone').innerHTML = '<div class="vide">Aucune carte ici. ' + (theme === 'rates' ? 'Pas d\'erreur enregistrée — bon signe.' : '') + '</div>'; return; }
+  let file = melange(pile), total = pile.length, sues = 0, vues = 0;
+
+  const afficher = () => {
+    if (!file.length) {
+      $('#zone').innerHTML = `<div class="bilan"><div class="note">${total}/${total}</div>
+        <p>Toutes les cartes sont passées en « Je savais ». ${vues} retournements au total.</p>
+        <button class="action" id="enc">Recommencer</button></div>`;
+      $('#enc').onclick = modeCartes; vibre([20, 40, 20]); return;
+    }
+    const c = file[0];
+    $('#zone').innerHTML = `
+      <div class="barre"><i style="width:${(sues / total) * 100}%"></i></div>
+      <div class="info"><span>${sues} sues / ${total}</span><span>${file.length} restantes</span></div>
+      <div class="scene"><div class="carte" id="carte" tabindex="0" aria-live="polite">
+        <div class="face"><div class="theme">${echap(P.themes[c.t])}</div><div class="q">${echap(c.q)}</div><div class="indice">Touche la carte ou espace pour retourner</div></div>
+        <div class="face dos"><div class="theme">${echap(P.themes[c.t])}</div><div class="r">${echap(c.r)}</div></div>
+      </div></div>
+      <div class="choix"><button class="non" id="non" disabled>✗ À revoir</button><button class="oui" id="oui" disabled>✓ Je savais</button></div>`;
+    const carte = $('#carte'), non = $('#non'), oui = $('#oui');
+    const retourner = () => { carte.classList.toggle('retournee'); non.disabled = oui.disabled = false; vues++; vibre(6); };
+    carte.onclick = retourner;
+    non.onclick = () => { memo.ratesCartes[c.i] = 1; sauver(); file.shift(); file.splice(Math.min(3, file.length), 0, c); vibre(25); afficher(); };
+    oui.onclick = () => { delete memo.ratesCartes[c.i]; sauver(); file.shift(); sues++; vibre(10); afficher(); };
+    document.onkeydown = e => {
+      if (e.code === 'Space') { e.preventDefault(); retourner(); }
+      else if (!oui.disabled && (e.key === 'ArrowRight' || e.key === 'j')) oui.click();
+      else if (!non.disabled && (e.key === 'ArrowLeft' || e.key === 'f')) non.click();
+    };
+  };
+  afficher();
+}
+
+/* ─── QCM et partiel blanc ─── */
+function modeQcm(blanc) {
+  document.onkeydown = null;
+  let pool = P.qcm.map((q, i) => ({ i, t: q[0], q: q[1], props: q[2], bons: q[3], expl: q[4] }));
+  if (!blanc) {
+    if (theme === 'rates') pool = pool.filter(q => memo.ratesQcm[q.i]);
+    else if (theme !== 'tout') pool = pool.filter(q => q.t === theme);
+  }
+  if (!pool.length) { $('#zone').innerHTML = '<div class="vide">Aucune question ici.</div>'; return; }
+  const serie = melange(pool).slice(0, blanc ? Math.min(30, pool.length) : pool.length);
+  let n = 0, points = 0, debut = Date.now(), minuteur = null;
+  const DUREE = 20 * 60 * 1000;
+
+  if (blanc) {
+    minuteur = setInterval(() => {
+      const reste = DUREE - (Date.now() - debut);
+      const el = document.getElementById('chrono');
+      if (el) el.textContent = reste > 0 ? Math.floor(reste / 60000) + ' min ' + String(Math.floor(reste / 1000) % 60).padStart(2, '0') : 'temps écoulé';
+    }, 500);
+  }
+
+  const afficher = () => {
+    if (n >= serie.length) {
+      clearInterval(minuteur);
+      const note = Math.round((points / serie.length) * 200) / 10;
+      const min = Math.round((Date.now() - debut) / 60000);
+      $('#zone').innerHTML = `<div class="bilan"><div class="note">${String(note).replace('.', ',')}/20</div>
+        <p>${points} bonnes réponses sur ${serie.length}${blanc ? ' · ' + min + ' min' : ''}.<br>Les questions ratées sont dans « À revoir ».</p>
+        <button class="action" id="enc">Nouvelle série</button>
+        <button class="action secondaire" id="rev">Revoir mes erreurs</button></div>`;
+      $('#enc').onclick = lancer;
+      $('#rev').onclick = () => { theme = 'rates'; $('#theme').value = 'rates'; mode = 'qcm';
+        document.querySelectorAll('.modes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === 'qcm'));
+        $('.filtre').style.display = 'flex'; modeQcm(false); };
+      vibre([20, 40, 20]); return;
+    }
+    const q = serie[n], multi = q.bons.length > 1, choix = new Set();
+    const ordre = melange(q.props.map((p, k) => k));
+    $('#zone').innerHTML = `
+      <div class="barre"><i style="width:${(n / serie.length) * 100}%"></i></div>
+      <div class="info"><span>Question ${n + 1} / ${serie.length}</span><span>${blanc ? '<span id="chrono">20 min 00</span>' : points + ' juste' + (points > 1 ? 's' : '')}</span></div>
+      <div class="question"><div class="theme">${echap(P.themes[q.t])}</div><h2>${echap(q.q)}</h2>
+        ${multi ? '<div class="multi">Plusieurs réponses possibles</div>' : ''}
+        <div id="props">${ordre.map(k => `<button class="prop" data-k="${k}" aria-pressed="false">${echap(q.props[k])}</button>`).join('')}</div>
+        <div id="retour"></div></div>
+      <button class="action" id="valider" disabled>Valider</button>`;
+    const boutons = [...document.querySelectorAll('.prop')], valider = $('#valider');
+    boutons.forEach(b => b.onclick = () => {
+      if (valider.dataset.fait) return;
+      const k = +b.dataset.k;
+      if (!multi) { choix.clear(); boutons.forEach(x => x.setAttribute('aria-pressed', false)); }
+      if (choix.has(k)) { choix.delete(k); b.setAttribute('aria-pressed', false); }
+      else { choix.add(k); b.setAttribute('aria-pressed', true); }
+      valider.disabled = !choix.size; vibre(5);
+    });
+    valider.onclick = () => {
+      if (valider.dataset.fait) { n++; afficher(); return; }
+      valider.dataset.fait = 1;
+      const juste = choix.size === q.bons.length && q.bons.every(k => choix.has(k));
+      if (juste) { points++; delete memo.ratesQcm[q.i]; vibre(12); } else { memo.ratesQcm[q.i] = 1; vibre([30, 50, 30]); }
+      sauver();
+      boutons.forEach(b => { const k = +b.dataset.k;
+        if (q.bons.includes(k)) b.classList.add('juste'); else if (choix.has(k)) b.classList.add('erreur'); });
+      $('#retour').innerHTML = `<div class="expl"><b>${juste ? 'Juste.' : 'Raté.'}</b> ${echap(q.expl)}</div>`;
+      valider.textContent = n + 1 < serie.length ? 'Question suivante' : 'Voir ma note';
+    };
+  };
+  afficher();
+}
+
+/* ─── FICHES — tout le contenu des cartes, lisible d'une traite ─── */
+function modeCours() {
+  document.onkeydown = null;
+  const groupes = {};
+  P.cartes.forEach((c, i) => {
+    if (theme === 'rates' ? !memo.ratesCartes[i] : theme !== 'tout' && c[0] !== theme) return;
+    (groupes[c[0]] = groupes[c[0]] || []).push(c);
+  });
+  const ks = Object.keys(P.themes).filter(k => groupes[k]);
+  $('#zone').innerHTML = ks.length ? ks.map(k => `<section class="groupe"><h3>${echap(P.themes[k])}</h3>
+    ${groupes[k].map(c => `<div class="fiche"><b>${echap(c[1])}</b><span>${echap(c[2])}</span></div>`).join('')}</section>`).join('')
+    : '<div class="vide">Rien à afficher.</div>';
+}
+</script>
+</body>
+</html>
