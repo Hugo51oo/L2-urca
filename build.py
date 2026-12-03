@@ -20,6 +20,7 @@ SORTIE = RACINE / "cours.html"
 
 # ordre d'affichage, libellé court pour la navigation, teinte d'accent
 DOCS = [
+    ("teds-cours-express.md",              "TEDS — cours express", "15 minutes · épreuve du 3 décembre", "teds"),
     ("maquette-s3.md",                      "Maquette S3",      "UE, codes et dates réelles", "maquette"),
     ("plan-de-travail-s3.md",               "Plan de travail",  "S3 — l'ordre d'attaque", "plan"),
     ("partiels-blancs-s3.md",               "Partiels blancs", "Révision accélérée — 29 nov → 19 déc", "partiels"),
