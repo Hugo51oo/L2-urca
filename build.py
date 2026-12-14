@@ -20,6 +20,7 @@ SORTIE = RACINE / "cours.html"
 
 # ordre d'affichage, libellé court pour la navigation, teinte d'accent
 DOCS = [
+    ("couts-et-express.md",                "Coûts — condensé ET", "Direct costing · coûts spécifiques · UO", "couts"),
     ("monnaie-cours-express.md",            "Monnaie — cours express", "Partiel · QCM + réflexion · ch. 1 à 4", "monnaie"),
     ("tefi-cours-express.md",               "Techniques fin. — cours express", "Partiel · les 11 types d'exercices", "tefi"),
     ("teds-cours-express.md",              "TEDS — cours express", "15 minutes · épreuve du 3 décembre", "teds"),
